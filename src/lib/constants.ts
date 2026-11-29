@@ -1,5 +1,5 @@
 export const BRAND = {
-  name: "THE GAMERS DISTRICT",
+  name: "Gamers District",
   shortName: "GD",
   domain: "https://www.thegamersdistrict.com",
   location: {
@@ -32,7 +32,7 @@ export const HERO = {
   subheadline: "YOUR GAME. YOUR DISTRICT. YOUR RULES.",
   description:
     "A premium gaming destination in Kokapet — high-performance PCs, PlayStation lounges, racing simulators, and a community built for players who take the game seriously.",
-  brandLine: "THE GAMERS DISTRICT · KOKAPET, HYDERABAD",
+  brandLine: "GAMERS DISTRICT · KOKAPET, HYDERABAD",
   primaryCta: { label: "DISCOVER GD", href: "#experience" },
   secondaryCta: { label: "OPENING 20.12.2026", href: "#opening" },
 } as const;
@@ -72,7 +72,7 @@ export const EXPERIENCE = {
 export const ABOUT = {
   title: "BUILT FOR GAMERS.",
   subtitle: "CREATED FOR THE COMMUNITY.",
-  body: "THE GAMERS DISTRICT is more than stations and screens. It is a space designed for competitive gaming, premium setups, and the people who show up for each other — tournaments, immersive experiences, and nights that turn into legends.",
+  body: "Gamers District is more than stations and screens. It is a space designed for competitive gaming, premium setups, and the people who show up for each other — tournaments, immersive experiences, and nights that turn into legends.",
   points: [
     "Competitive gaming floors with performance-first hardware",
     "Premium setups tuned for comfort and long sessions",
@@ -86,7 +86,7 @@ export const ABOUT = {
 
 export const OPENING = {
   title: "THE COUNTDOWN HAS BEGUN.",
-  body: "Something new is coming to Kokapet. On 20 December 2026, THE GAMERS DISTRICT opens its doors — a destination for players who want more than just another café.",
+  body: "Something new is coming to Kokapet. On 20 December 2026, Gamers District opens its doors — a destination for players who want more than just another café.",
 } as const;
 
 export const LOCATION = {
@@ -98,6 +98,6 @@ export const LOCATION = {
 export const SEO = {
   title: "The Gamers District | Premium Gaming Café in Hyderabad",
   description:
-    "THE GAMERS DISTRICT — a premium gaming café opening 20 December 2026 in Kokapet, Hyderabad. PC gaming, PlayStation lounge, racing simulators, and community.",
+    "Gamers District — a premium gaming café opening 20 December 2026 in Kokapet, Hyderabad. PC gaming, PlayStation lounge, racing simulators, and community.",
   ogImage: "/images/hero.jpg",
 } as const;

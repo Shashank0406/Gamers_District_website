@@ -77,7 +77,7 @@ export default function Countdown({ className = "", compact = false }: Countdown
           WE&apos;RE OPEN
         </p>
         <p className="mt-2 text-sm text-gd-ice/80">
-          THE GAMERS DISTRICT is live in Kokapet. Walk in and play.
+          {BRAND.name} is live in Kokapet. Walk in and play.
         </p>
       </div>
     );
