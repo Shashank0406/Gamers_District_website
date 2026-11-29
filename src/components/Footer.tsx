@@ -59,7 +59,24 @@ export default function Footer() {
           © 2026 {BRAND.name}. All rights reserved.
         </p>
         <p className="mt-2 text-xs text-gd-muted/60">
-          Built and maintained by Shashank Kurakula.
+          Built and maintained by{" "}
+          <a
+            href="https://www.shashankkurakula.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gd-teal transition hover:text-gd-ice"
+          >
+            Shashank Kurakula
+          </a>
+          {" · "}
+          <a
+            href="https://www.shashankkurakula.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-gd-teal transition hover:text-gd-ice"
+          >
+            www.shashankkurakula.com
+          </a>
         </p>
       </div>
     </footer>
