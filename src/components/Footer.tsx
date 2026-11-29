@@ -58,6 +58,9 @@ export default function Footer() {
         <p className="text-xs text-gd-muted/70">
           © 2026 {BRAND.name}. All rights reserved.
         </p>
+        <p className="mt-2 text-xs text-gd-muted/60">
+          Built and maintained by Shashank Kurakula.
+        </p>
       </div>
     </footer>
   );
