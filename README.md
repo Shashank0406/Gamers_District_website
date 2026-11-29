@@ -43,22 +43,33 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Production build
+## Production build (static export)
 
 ```bash
 npm run build
-npm start
 ```
 
-## Deploy
+Output lands in `out/`. Preview locally with any static server, e.g.:
 
-Deploy as a standard Next.js app (Vercel recommended):
+```bash
+npx --yes serve out
+```
 
-1. Connect this repository to Vercel (or your host of choice).
-2. Use the default Next.js build settings (`npm run build`).
-3. Point `www.thegamersdistrict.com` DNS to the deployment.
+## Deploy (GitHub Pages)
 
-Static export is optional; this Phase 1 site does not require a backend.
+This repo is set up for **GitHub Pages** via GitHub Actions (`.github/workflows/deploy-pages.yml`).
+
+1. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (or re-run the **Deploy to GitHub Pages** workflow).
+3. Point your domain DNS at GitHub Pages:
+   - **Apex** (`thegamersdistrict.com`): A records to GitHub Pages IPs, or ALIAS/ANAME if your DNS supports it
+   - **www**: CNAME to `shashank0406.github.io`
+4. Custom domain file: `public/CNAME` → `www.thegamersdistrict.com` (edit if you prefer apex-only)
+
+GitHub Pages URL (until DNS is wired):  
+https://shashank0406.github.io/Gamers_District_website/
+
+> Note: project Pages URLs include the repo name unless you use a custom domain. With the custom domain configured, open https://www.thegamersdistrict.com.
 
 ## Customizing content
 
