@@ -15,10 +15,10 @@ export default function BrandLogo({
   return (
     <span className={`block ${className}`}>
       <Image
-        src="/branding/gamers-district-logo.png"
+        src="/branding/gamers-district-mark.png"
         alt={`${BRAND.name} logo`}
-        width={1942}
-        height={809}
+        width={905}
+        height={415}
         priority={priority}
         className={`h-auto w-full ${imageClassName}`}
       />
