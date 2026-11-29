@@ -34,7 +34,7 @@ export default function Hero() {
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="w-[220px] sm:w-[290px] lg:w-[340px]"
+          className="w-[150px] sm:w-[190px] lg:w-[230px]"
         >
           <BrandLogo priority />
         </motion.div>
