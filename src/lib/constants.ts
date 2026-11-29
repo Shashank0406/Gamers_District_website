@@ -96,7 +96,7 @@ export const LOCATION = {
 } as const;
 
 export const SEO = {
-  title: "The Gamers District | Premium Gaming Café in Hyderabad",
+  title: "Gamers District | Premium Gaming Café in Hyderabad",
   description:
     "Gamers District — a premium gaming café opening 20 December 2026 in Kokapet, Hyderabad. PC gaming, PlayStation lounge, racing simulators, and community.",
   ogImage: "/images/hero.jpg",
