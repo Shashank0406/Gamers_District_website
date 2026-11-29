@@ -1,6 +1,6 @@
-# THE GAMERS DISTRICT — Pre-launch Website (Phase 1)
+# Gamers District — Pre-launch Website (Phase 1)
 
-Static pre-launch site for **THE GAMERS DISTRICT**, a premium gaming destination opening in Kokapet, Hyderabad on **20 December 2026**.
+Static pre-launch site for **Gamers District**, a premium gaming destination opening in Kokapet, Hyderabad on **20 December 2026**.
 
 Live domain (planned): [https://www.thegamersdistrict.com](https://www.thegamersdistrict.com)
 
