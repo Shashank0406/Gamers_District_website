@@ -38,7 +38,7 @@ export default function Navbar() {
         aria-label="Primary"
       >
         <a href="#home" className="group flex items-center gap-3">
-          <BrandLogo className="w-[150px] sm:w-[180px]" priority />
+          <BrandLogo className="w-[84px] sm:w-[104px]" priority />
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">
