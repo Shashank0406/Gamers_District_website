@@ -1,5 +1,6 @@
 "use client";
 
+import BrandLogo from "@/components/BrandLogo";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -37,12 +38,7 @@ export default function Navbar() {
         aria-label="Primary"
       >
         <a href="#home" className="group flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-sm border border-gd-teal/40 bg-gd-teal/10 font-display text-sm font-bold tracking-wider text-gd-teal transition group-hover:border-gd-teal group-hover:bg-gd-teal/20">
-            {BRAND.shortName}
-          </span>
-          <span className="hidden font-display text-xs font-semibold tracking-[0.18em] text-gd-ice sm:inline md:text-sm">
-            {BRAND.name}
-          </span>
+          <BrandLogo className="w-[150px] sm:w-[180px]" priority />
         </a>
 
         <ul className="hidden items-center gap-8 lg:flex">

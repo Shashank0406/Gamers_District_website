@@ -1,4 +1,5 @@
 import { Mail } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { BRAND } from "@/lib/constants";
 
 function InstagramIcon({ size = 18 }: { size?: number }) {
@@ -26,14 +27,7 @@ export default function Footer() {
     <footer className="border-t border-[var(--gd-border)] bg-gd-black py-14">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 sm:px-8 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-sm border border-gd-teal/40 bg-gd-teal/10 font-display text-sm font-bold tracking-wider text-gd-teal">
-              {BRAND.shortName}
-            </span>
-            <span className="font-display text-sm font-semibold tracking-[0.16em] text-gd-ice">
-              {BRAND.name}
-            </span>
-          </div>
+          <BrandLogo className="w-[210px] sm:w-[260px]" />
           <p className="mt-4 text-sm text-gd-muted">{BRAND.location.full}</p>
           <p className="mt-1 font-display text-xs tracking-[0.16em] text-gd-teal">
             OPENING {BRAND.openingDisplay}

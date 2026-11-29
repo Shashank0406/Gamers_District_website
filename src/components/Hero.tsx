@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { HERO } from "@/lib/constants";
+import BrandLogo from "./BrandLogo";
 import Countdown from "./Countdown";
 
 export default function Hero() {
@@ -29,11 +30,20 @@ export default function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
-        <motion.p
+        <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="font-display text-[11px] font-semibold tracking-[0.28em] text-gd-teal sm:text-xs"
+          className="w-[220px] sm:w-[290px] lg:w-[340px]"
+        >
+          <BrandLogo priority />
+        </motion.div>
+
+        <motion.p
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.03 }}
+          className="mt-5 font-display text-[11px] font-semibold tracking-[0.28em] text-gd-teal sm:text-xs"
         >
           {HERO.brandLine}
         </motion.p>
