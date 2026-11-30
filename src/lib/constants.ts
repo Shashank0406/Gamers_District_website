@@ -16,7 +16,8 @@ export const BRAND = {
   openingShort: "20.12.2026",
   tagline: "YOUR GAME. YOUR DISTRICT. YOUR RULES.",
   email: "hello@thegamersdistrict.com",
-  instagram: "https://instagram.com/thegamersdistrict",
+  instagram: "https://www.instagram.com/thegamersdistrict",
+  mapsUrl: "https://maps.app.goo.gl/RY15u8gQ9uZ2ncUJ6",
   phone: "",
 } as const;
 
@@ -32,7 +33,7 @@ export const HERO = {
   subheadline: "YOUR GAME. YOUR DISTRICT. YOUR RULES.",
   description:
     "A premium gaming destination in Kokapet — high-performance PCs, PlayStation lounges, racing simulators, and a community built for players who take the game seriously.",
-  brandLine: "GAMERS DISTRICT · KOKAPET, HYDERABAD",
+  brandLine: "Gamers District · Kokapet, Hyderabad",
   primaryCta: { label: "DISCOVER GD", href: "#experience" },
   secondaryCta: { label: "OPENING 20.12.2026", href: "#opening" },
 } as const;
@@ -92,7 +93,8 @@ export const OPENING = {
 export const LOCATION = {
   title: "YOUR NEW GAMING DESTINATION.",
   body: "Find us in Kokapet, Hyderabad — a growing hub ready for a gaming landmark built for the community.",
-  mapPlaceholder: "Google Maps embed coming soon",
+  mapsLabel: "Open in Google Maps",
+  mapsCta: "View on Google Maps",
 } as const;
 
 export const SEO = {
