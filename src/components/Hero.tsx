@@ -17,7 +17,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         <Image
           src="/images/hero.jpg"
-          alt="Competitive esports arena atmosphere"
+          alt="Gamers District reception and gaming café interior"
           fill
           priority
           className="object-cover object-center"
