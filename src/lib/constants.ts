@@ -15,7 +15,7 @@ export const BRAND = {
   openingDisplay: "20 DECEMBER 2026",
   openingShort: "20.12.2026",
   tagline: "YOUR GAME. YOUR DISTRICT. YOUR RULES.",
-  email: "hello@thegamersdistrict.com",
+  email: "gamersdistrict27@gmail.com",
   instagram: "https://www.instagram.com/thegamersdistrict",
   mapsUrl: "https://maps.app.goo.gl/RY15u8gQ9uZ2ncUJ6",
   phone: "",
