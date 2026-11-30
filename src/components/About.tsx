@@ -15,8 +15,8 @@ export default function About() {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={false}
+          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.55 }}
           className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[var(--gd-border)] sm:aspect-[5/4] lg:aspect-[4/5]"
@@ -32,8 +32,8 @@ export default function About() {
         </motion.div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={false}
+          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.55 }}
         >

@@ -23,52 +23,52 @@ export default function Hero() {
           className="object-cover object-center"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-gd-black via-gd-black/85 to-gd-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-gd-black via-gd-black/50 to-transparent" />
-        <div className="absolute inset-0 gd-grid-bg opacity-40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-gd-black/80 via-gd-black/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-gd-black via-gd-black/35 to-transparent" />
+        <div className="absolute inset-0 gd-grid-bg opacity-20" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
         <motion.p
-          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.03 }}
+          initial={false}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           className="font-display text-[11px] font-semibold tracking-[0.28em] text-gd-teal sm:text-xs"
         >
           {HERO.brandLine}
         </motion.p>
 
         <motion.h1
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.08 }}
+          initial={false}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.05 }}
           className="mt-4 max-w-4xl font-display text-4xl font-bold leading-[1.05] tracking-tight text-gd-ice sm:text-6xl lg:text-7xl"
         >
           {HERO.headline}
         </motion.h1>
 
         <motion.p
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.14 }}
+          initial={false}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.1 }}
           className="mt-4 max-w-xl font-display text-base tracking-[0.12em] text-gd-teal sm:text-lg"
         >
           {HERO.subheadline}
         </motion.p>
 
         <motion.p
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.2 }}
+          initial={false}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.15 }}
           className="mt-5 max-w-xl text-sm leading-relaxed text-gd-muted sm:text-base"
         >
           {HERO.description}
         </motion.p>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.26 }}
+          initial={false}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.2 }}
           className="mt-8 flex flex-wrap gap-3"
         >
           <a
@@ -86,9 +86,9 @@ export default function Hero() {
         </motion.div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: reduceMotion ? 0 : 0.34 }}
+          initial={false}
+          animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.25 }}
           className="mt-10 max-w-lg"
         >
           <Countdown />
