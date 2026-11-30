@@ -16,8 +16,8 @@ export default function Experience() {
       <div className="absolute inset-0 gd-grid-bg opacity-30" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
@@ -37,8 +37,8 @@ export default function Experience() {
           {EXPERIENCE.cards.map((card, index) => (
             <motion.article
               key={card.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={false}
+              whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.45, delay: reduceMotion ? 0 : index * 0.08 }}
               whileHover={reduceMotion ? undefined : { y: -6 }}

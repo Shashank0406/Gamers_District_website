@@ -15,8 +15,8 @@ export default function Location() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
@@ -33,8 +33,8 @@ export default function Location() {
         </motion.div>
 
         <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={false}
+          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.08 }}
           className="mt-10 grid gap-6 lg:grid-cols-2"
