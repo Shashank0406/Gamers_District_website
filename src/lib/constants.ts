@@ -49,7 +49,7 @@ export const EXPERIENCE = {
       description:
         "High-refresh competitive setups built for ranked grind, LAN energy, and every title that matters. Walk in. Lock in. Dominate.",
       image: "/images/pc-gaming.jpg",
-      alt: "Competitive PC gaming station with RGB lighting",
+      alt: "Gamers District PC gaming floor with cyan-lit stations",
     },
     {
       id: "ps",
@@ -57,7 +57,7 @@ export const EXPERIENCE = {
       description:
         "Couch co-op, fighting games, and cinematic single-player sessions on premium screens. Console nights, elevated.",
       image: "/images/playstation.jpg",
-      alt: "PlayStation lounge with immersive display setup",
+      alt: "Gamers District PlayStation lounge with sofas and wall screens",
     },
     {
       id: "racing",
@@ -65,7 +65,7 @@ export const EXPERIENCE = {
       description:
         "Direct-drive wheels, force feedback, and cockpits that feel race-day real. From street circuits to F1 pace.",
       image: "/images/racing.jpg",
-      alt: "Racing simulator cockpit with steering wheel",
+      alt: "Gamers District racing sim zone with triple-monitor rigs",
     },
   ],
 } as const;
@@ -82,7 +82,7 @@ export const ABOUT = {
     "Immersive experiences beyond the standard café playbook",
   ],
   image: "/images/about.jpg",
-  imageAlt: "Gamers immersed in a premium dark gaming space",
+  imageAlt: "Gamers District branded feature wall and gaming stations",
 } as const;
 
 export const OPENING = {
