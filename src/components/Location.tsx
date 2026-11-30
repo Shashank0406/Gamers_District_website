@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin } from "lucide-react";
+import { ExternalLink, MapPin } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { BRAND, LOCATION } from "@/lib/constants";
 
@@ -48,30 +48,49 @@ export default function Location() {
               <div>
                 <p className="text-lg font-medium text-gd-ice">{BRAND.location.full}</p>
                 <p className="mt-2 text-sm text-gd-muted">
-                  Exact address announced closer to opening.
+                  Find us on Google Maps as Gamers District.
                 </p>
               </div>
             </div>
             <p className="mt-6 font-display text-sm tracking-[0.14em] text-gd-muted">
               OPENING {BRAND.openingDisplay}
             </p>
+            <a
+              href={BRAND.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center gap-2 font-display text-xs tracking-[0.16em] text-gd-teal transition hover:text-gd-ice"
+            >
+              {LOCATION.mapsLabel}
+              <ExternalLink size={14} aria-hidden="true" />
+            </a>
           </div>
 
-          <div
-            className="flex min-h-[240px] items-center justify-center rounded-sm border border-dashed border-[var(--gd-border)] bg-gd-charcoal/80 p-8 text-center"
-            role="img"
-            aria-label="Google Maps placeholder"
+          <a
+            href={BRAND.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex min-h-[240px] items-center justify-center rounded-sm border border-[var(--gd-border)] bg-gd-charcoal/80 p-8 text-center transition hover:border-gd-teal/50 hover:bg-gd-surface"
+            aria-label={LOCATION.mapsCta}
           >
             <div>
-              <MapPin className="mx-auto text-gd-muted" size={32} aria-hidden="true" />
-              <p className="mt-4 font-display text-xs tracking-[0.2em] text-gd-muted">
-                {LOCATION.mapPlaceholder}
+              <MapPin
+                className="mx-auto text-gd-teal transition group-hover:scale-110"
+                size={32}
+                aria-hidden="true"
+              />
+              <p className="mt-4 font-display text-xs tracking-[0.2em] text-gd-ice">
+                {LOCATION.mapsCta}
               </p>
-              <p className="mt-2 text-sm text-gd-muted/70">
+              <p className="mt-2 text-sm text-gd-muted">
                 {BRAND.location.display}
               </p>
+              <p className="mt-4 inline-flex items-center gap-2 text-xs text-gd-teal">
+                Google Maps
+                <ExternalLink size={12} aria-hidden="true" />
+              </p>
             </div>
-          </div>
+          </a>
         </motion.div>
       </div>
     </section>
