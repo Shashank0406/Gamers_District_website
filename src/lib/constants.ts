@@ -10,10 +10,10 @@ export const BRAND = {
     display: "Kokapet, Hyderabad",
     full: "Kokapet, Hyderabad, Telangana",
   },
-  /** Opening: 20 December 2026, 12:00 AM IST */
-  openingDateIso: "2026-12-19T18:30:00.000Z",
-  openingDisplay: "20 DECEMBER 2026",
-  openingShort: "20.12.2026",
+  /** Opening: 24 December 2026, 12:00 AM IST */
+  openingDateIso: "2026-12-23T18:30:00.000Z",
+  openingDisplay: "24 DECEMBER 2026",
+  openingShort: "24.12.2026",
   tagline: "YOUR GAME. YOUR DISTRICT. YOUR RULES.",
   email: "gamersdistrict27@gmail.com",
   instagram: "https://www.instagram.com/thegamersdistrict",
@@ -35,7 +35,7 @@ export const HERO = {
     "A premium gaming destination in Kokapet — high-performance PCs, PlayStation lounges, racing simulators, and a community built for players who take the game seriously.",
   brandLine: "Gamers District · Kokapet, Hyderabad",
   primaryCta: { label: "DISCOVER GD", href: "#experience" },
-  secondaryCta: { label: "OPENING 20.12.2026", href: "#opening" },
+  secondaryCta: { label: "OPENING 24.12.2026", href: "#opening" },
 } as const;
 
 export const EXPERIENCE = {
@@ -87,7 +87,7 @@ export const ABOUT = {
 
 export const OPENING = {
   title: "THE COUNTDOWN HAS BEGUN.",
-  body: "Something new is coming to Kokapet. On 20 December 2026, Gamers District opens its doors — a destination for players who want more than just another café.",
+  body: "Something new is coming to Kokapet. On 24 December 2026, Gamers District opens its doors — a destination for players who want more than just another café.",
 } as const;
 
 export const LOCATION = {
@@ -100,6 +100,6 @@ export const LOCATION = {
 export const SEO = {
   title: "Gamers District | Premium Gaming Café in Hyderabad",
   description:
-    "Gamers District — a premium gaming café opening 20 December 2026 in Kokapet, Hyderabad. PC gaming, PlayStation lounge, racing simulators, and community.",
+    "Gamers District — a premium gaming café opening 24 December 2026 in Kokapet, Hyderabad. PC gaming, PlayStation lounge, racing simulators, and community.",
   ogImage: "/images/hero.jpg",
 } as const;
