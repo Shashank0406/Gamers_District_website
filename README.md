@@ -1,6 +1,6 @@
 # Gamers District — Pre-launch Website (Phase 1)
 
-Static pre-launch site for **Gamers District**, a premium gaming destination opening in Kokapet, Hyderabad on **30 December 2026**.
+Static pre-launch site for **Gamers District**, a premium gaming destination opening in Kokapet, Hyderabad on **2 January 2027**.
 
 Live domain (planned): [https://www.thegamersdistrict.com](https://www.thegamersdistrict.com)
 
@@ -99,9 +99,9 @@ Keep filenames the same, or update the paths in `constants.ts`.
 
 ### Countdown target
 
-`BRAND.openingDateIso` is **30 December 2026, 12:00 AM IST** expressed as UTC:
+`BRAND.openingDateIso` is **2 January 2027, 12:00 AM IST** expressed as UTC:
 
-`2026-12-29T18:30:00.000Z`
+`2027-01-01T18:30:00.000Z`
 
 When the timer reaches zero, the UI shows an opening announcement instead of the clock.
 

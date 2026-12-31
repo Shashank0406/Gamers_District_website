@@ -10,10 +10,10 @@ export const BRAND = {
     display: "Kokapet, Hyderabad",
     full: "Kokapet, Hyderabad, Telangana",
   },
-  /** Opening: 30 December 2026, 12:00 AM IST */
-  openingDateIso: "2026-12-29T18:30:00.000Z",
-  openingDisplay: "30 DECEMBER 2026",
-  openingShort: "30.12.2026",
+  /** Opening: 2 January 2027, 12:00 AM IST */
+  openingDateIso: "2027-01-01T18:30:00.000Z",
+  openingDisplay: "2 JANUARY 2027",
+  openingShort: "02.01.2027",
   tagline: "YOUR GAME. YOUR DISTRICT. YOUR RULES.",
   email: "gamersdistrict27@gmail.com",
   instagram: "https://www.instagram.com/thegamersdistrict",
@@ -35,7 +35,7 @@ export const HERO = {
     "A premium gaming destination in Kokapet — high-performance PCs, PlayStation lounges, racing simulators, and a community built for players who take the game seriously.",
   brandLine: "Gamers District · Kokapet, Hyderabad",
   primaryCta: { label: "DISCOVER GD", href: "#experience" },
-  secondaryCta: { label: "OPENING 30.12.2026", href: "#opening" },
+  secondaryCta: { label: "OPENING 02.01.2027", href: "#opening" },
 } as const;
 
 export const EXPERIENCE = {
@@ -87,7 +87,7 @@ export const ABOUT = {
 
 export const OPENING = {
   title: "THE COUNTDOWN HAS BEGUN.",
-  body: "Something new is coming to Kokapet. On 30 December 2026, Gamers District opens its doors — a destination for players who want more than just another café.",
+  body: "Something new is coming to Kokapet. On 2 January 2027, Gamers District opens its doors — a destination for players who want more than just another café.",
 } as const;
 
 export const LOCATION = {
@@ -100,6 +100,6 @@ export const LOCATION = {
 export const SEO = {
   title: "Gamers District | Premium Gaming Café in Hyderabad",
   description:
-    "Gamers District — a premium gaming café opening 30 December 2026 in Kokapet, Hyderabad. PC gaming, PlayStation lounge, racing simulators, and community.",
+    "Gamers District — a premium gaming café opening 2 January 2027 in Kokapet, Hyderabad. PC gaming, PlayStation lounge, racing simulators, and community.",
   ogImage: "/images/hero.jpg",
 } as const;
