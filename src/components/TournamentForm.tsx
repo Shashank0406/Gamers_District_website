@@ -1,41 +1,80 @@
 "use client";
 
-import { FormEvent, useRef, useState } from "react";
-import { BRAND, TOURNAMENT } from "@/lib/constants";
+import { FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import { TOURNAMENT } from "@/lib/constants";
+
+type ForminitResult = {
+  success?: boolean;
+  message?: string;
+  error?: string;
+};
 
 export default function TournamentForm() {
-  const nextRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) {
+      return;
+    }
+
     setMessage("");
-    const fileInput = event.currentTarget.elements.namedItem(
-      "attachment",
+    const form = event.currentTarget;
+    const fileInput = form.elements.namedItem(
+      "fi-file-payment_screenshot",
     ) as HTMLInputElement | null;
     const file = fileInput?.files?.[0];
 
     if (!file) {
-      event.preventDefault();
       setMessage("Upload the UPI payment screenshot before submitting.");
       return;
     }
     if (file.size > TOURNAMENT.maxScreenshotBytes) {
-      event.preventDefault();
       setMessage("Payment screenshot must be 10 MB or smaller.");
       return;
     }
 
-    const captainEmail = event.currentTarget.elements.namedItem(
-      "player_1_email",
+    const captainEmail = form.elements.namedItem(
+      "fi-email-player_1_email",
     ) as HTMLInputElement | null;
-    const replyTo = event.currentTarget.elements.namedItem(
-      "email",
-    ) as HTMLInputElement | null;
-    if (captainEmail && replyTo) {
-      replyTo.value = captainEmail.value;
+    const formData = new FormData(form);
+    if (captainEmail?.value) {
+      formData.set("fi-sender-email", captainEmail.value);
     }
-    if (nextRef.current) {
-      nextRef.current.value = `${window.location.origin}/tournaments/thanks/`;
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(TOURNAMENT.formAction, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+
+      let result: ForminitResult | null = null;
+      try {
+        result = (await response.json()) as ForminitResult;
+      } catch {
+        result = null;
+      }
+
+      if (!response.ok || result?.success === false) {
+        setMessage(
+          result?.message ||
+            "Registration could not be sent. Please try again.",
+        );
+        return;
+      }
+
+      router.push("/tournaments/thanks/");
+    } catch {
+      setMessage(
+        "Registration could not be sent. Check your connection and try again.",
+      );
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -47,23 +86,25 @@ export default function TournamentForm() {
       onSubmit={onSubmit}
       className="rounded-sm border border-[var(--gd-border)] bg-gd-surface p-5 sm:p-8"
     >
-      <input type="hidden" name="_subject" value="Tournament registration" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
       <input
-        ref={nextRef}
         type="hidden"
-        name="_next"
-        defaultValue={`${BRAND.domain}/tournaments/thanks/`}
+        name="fi-text-tournament_date"
+        value={TOURNAMENT.dateDisplay}
       />
-      <input type="hidden" name="tournament_date" value={TOURNAMENT.dateDisplay} />
-      <input type="hidden" name="entry_fee" value={TOURNAMENT.entryFee} />
-      <input type="hidden" name="upi_id" value={TOURNAMENT.upiId} />
-      <input type="hidden" name="payee_name" value={TOURNAMENT.payeeName} />
-      <input type="hidden" name="email" value="" />
+      <input
+        type="hidden"
+        name="fi-text-entry_fee"
+        value={TOURNAMENT.entryFee}
+      />
+      <input type="hidden" name="fi-text-upi_id" value={TOURNAMENT.upiId} />
+      <input
+        type="hidden"
+        name="fi-text-payee_name"
+        value={TOURNAMENT.payeeName}
+      />
       <input
         type="text"
-        name="_honey"
+        name="_gotcha"
         tabIndex={-1}
         autoComplete="off"
         className="hidden"
@@ -79,7 +120,7 @@ export default function TournamentForm() {
         TEAM NAME
         <input
           required
-          name="team_name"
+          name="fi-text-team_name"
           className="gd-input mt-2"
           autoComplete="organization"
         />
@@ -100,7 +141,7 @@ export default function TournamentForm() {
                 NAME
                 <input
                   required
-                  name={`player_${index + 1}_name`}
+                  name={`fi-text-player_${index + 1}_name`}
                   className="gd-input mt-2"
                   autoComplete={index === 0 ? "name" : "off"}
                 />
@@ -110,7 +151,7 @@ export default function TournamentForm() {
                 <input
                   required
                   type="number"
-                  name={`player_${index + 1}_age`}
+                  name={`fi-number-player_${index + 1}_age`}
                   min={TOURNAMENT.minAge}
                   max={TOURNAMENT.maxAge}
                   step={1}
@@ -123,7 +164,7 @@ export default function TournamentForm() {
                 OCCUPATION
                 <input
                   required
-                  name={`player_${index + 1}_occupation`}
+                  name={`fi-text-player_${index + 1}_occupation`}
                   className="gd-input mt-2"
                   autoComplete={index === 0 ? "organization-title" : "off"}
                 />
@@ -132,7 +173,7 @@ export default function TournamentForm() {
                 GAME USER ID
                 <input
                   required
-                  name={`player_${index + 1}_game_user_id`}
+                  name={`fi-text-player_${index + 1}_game_user_id`}
                   className="gd-input mt-2"
                   autoComplete="off"
                 />
@@ -142,7 +183,7 @@ export default function TournamentForm() {
                 <input
                   required
                   type="tel"
-                  name={`player_${index + 1}_phone`}
+                  name={`fi-text-player_${index + 1}_phone`}
                   className="gd-input mt-2"
                   autoComplete={index === 0 ? "tel" : "off"}
                   aria-describedby={`player-${index + 1}-whatsapp-hint`}
@@ -159,7 +200,7 @@ export default function TournamentForm() {
                 <input
                   required
                   type="email"
-                  name={`player_${index + 1}_email`}
+                  name={`fi-email-player_${index + 1}_email`}
                   className="gd-input mt-2"
                   autoComplete={index === 0 ? "email" : "off"}
                 />
@@ -174,7 +215,7 @@ export default function TournamentForm() {
         <input
           required
           type="file"
-          name="attachment"
+          name="fi-file-payment_screenshot"
           accept="image/png,image/jpeg,image/webp,image/heic"
           className="gd-input mt-2"
         />
@@ -185,9 +226,10 @@ export default function TournamentForm() {
 
       <button
         type="submit"
-        className="mt-8 inline-flex w-full items-center justify-center rounded-sm bg-gd-teal px-6 py-3 font-display text-xs font-bold tracking-[0.18em] text-gd-black transition hover:bg-gd-ice sm:w-auto"
+        disabled={submitting}
+        className="mt-8 inline-flex w-full items-center justify-center rounded-sm bg-gd-teal px-6 py-3 font-display text-xs font-bold tracking-[0.18em] text-gd-black transition hover:bg-gd-ice disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
-        SUBMIT REGISTRATION
+        {submitting ? "SENDING…" : "SUBMIT REGISTRATION"}
       </button>
 
       {message ? (

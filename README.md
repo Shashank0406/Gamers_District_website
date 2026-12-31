@@ -113,9 +113,14 @@ When the timer reaches zero, the UI shows an opening announcement instead of the
 
 `/tournaments/` lists the 9 January 2027 event and a 5-player registration form.
 
-Form submissions (all player fields + payment screenshot) email **only** `BRAND.email` (`gamersdistrict27@gmail.com`) through FormSubmit, because GitHub Pages cannot run a custom mail server.
+Form submissions (all player fields + payment screenshot) post to Forminit form `lwg5quo44n8` (`https://forminit.com/f/lwg5quo44n8`). Forminit emails the Forminit account address, which must be `BRAND.email` (`gamersdistrict27@gmail.com`). GitHub Pages cannot run a custom mail server.
 
-**One-time activation:** after this page is live, submit the form once. FormSubmit emails `BRAND.email` (`gamersdistrict27@gmail.com`) an **Activate Form** link. Open that inbox (check Spam) and click the link. Until that is done, later registrations will not arrive, and payment screenshots from pre-activation submits are not kept.
+**One-time owner checks** in the Forminit dashboard:
+
+- Forminit account email must be `gamersdistrict27@gmail.com`
+- Form authentication must be Public
+- Workflow must include Send email notification
+- Optional custom redirect: `https://www.thegamersdistrict.com/tournaments/thanks/` (the site also redirects there after a successful browser submit)
 
 ## Phase 2 roadmap (not implemented)
 
