@@ -22,11 +22,28 @@ export const BRAND = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "HOME", href: "#home" },
-  { label: "THE EXPERIENCE", href: "#experience" },
-  { label: "ABOUT GD", href: "#about" },
-  { label: "LOCATION", href: "#location" },
+  { label: "HOME", href: "/#home" },
+  { label: "THE EXPERIENCE", href: "/#experience" },
+  { label: "ABOUT GD", href: "/#about" },
+  { label: "LOCATION", href: "/#location" },
+  { label: "TOURNAMENTS", href: "/tournaments/" },
 ] as const;
+
+export const TOURNAMENT = {
+  title: "TOURNAMENTS",
+  headline: "ENTER THE DISTRICT CUP.",
+  dateDisplay: "9 JANUARY 2027",
+  dateShort: "09.01.2027",
+  prize: "₹10,000",
+  prizeBreakdown: "₹5,000 cash + ₹5,000 in GD hours",
+  entryFee: "₹500 per team",
+  teamSize: 5,
+  upiId: "7075050408@hdfc",
+  payeeName: "Gamers District Private Limited",
+  recipientEmail: BRAND.email,
+  formAction: `https://formsubmit.co/${BRAND.email}`,
+  maxScreenshotBytes: 10 * 1024 * 1024,
+} as const;
 
 export const HERO = {
   headline: "ENTER THE NEXT LEVEL.",
@@ -34,8 +51,8 @@ export const HERO = {
   description:
     "A premium gaming destination in Kokapet — high-performance PCs, PlayStation lounges, racing simulators, and a community built for players who take the game seriously.",
   brandLine: "Gamers District · Kokapet, Hyderabad",
-  primaryCta: { label: "DISCOVER GD", href: "#experience" },
-  secondaryCta: { label: "OPENING 02.01.2027", href: "#opening" },
+  primaryCta: { label: "DISCOVER GD", href: "/#experience" },
+  secondaryCta: { label: "OPENING 02.01.2027", href: "/#opening" },
 } as const;
 
 export const EXPERIENCE = {
