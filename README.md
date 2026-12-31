@@ -19,6 +19,8 @@ src/
     layout.tsx      # Root layout, fonts, SEO metadata
     page.tsx        # Homepage composition
     globals.css     # Brand tokens + global styles
+    tournaments/page.tsx
+    tournaments/thanks/page.tsx
   components/
     Navbar.tsx
     Hero.tsx
@@ -27,6 +29,8 @@ src/
     About.tsx
     OpeningSection.tsx
     Location.tsx
+    TournamentForm.tsx
+    CopyUpiButton.tsx
     Footer.tsx
   lib/
     constants.ts    # Brand copy, dates, links, section content
@@ -104,6 +108,14 @@ Keep filenames the same, or update the paths in `constants.ts`.
 `2027-01-01T18:30:00.000Z`
 
 When the timer reaches zero, the UI shows an opening announcement instead of the clock.
+
+## Tournaments page
+
+`/tournaments/` lists the 9 January 2027 event and a 5-player registration form.
+
+Form submissions (all player fields + payment screenshot) email **only** `BRAND.email` (`gamersdistrict27@gmail.com`) through FormSubmit, because GitHub Pages cannot run a custom mail server.
+
+**One-time activation:** after this page is live, submit the form once. FormSubmit emails `BRAND.email` (`gamersdistrict27@gmail.com`) an **Activate Form** link. Open that inbox (check Spam) and click the link. Until that is done, later registrations will not arrive, and payment screenshots from pre-activation submits are not kept.
 
 ## Phase 2 roadmap (not implemented)
 

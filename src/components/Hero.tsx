@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { HERO } from "@/lib/constants";
 import Countdown from "./Countdown";
@@ -71,18 +72,18 @@ export default function Hero() {
           transition={{ duration: 0.55, delay: 0.2 }}
           className="mt-8 flex flex-wrap gap-3"
         >
-          <a
+          <Link
             href={HERO.primaryCta.href}
             className="inline-flex items-center justify-center rounded-sm bg-gd-teal px-6 py-3 font-display text-xs font-bold tracking-[0.18em] text-gd-black transition hover:bg-gd-ice"
           >
             {HERO.primaryCta.label}
-          </a>
-          <a
+          </Link>
+          <Link
             href={HERO.secondaryCta.href}
             className="inline-flex items-center justify-center rounded-sm border border-gd-ice/25 bg-white/5 px-6 py-3 font-display text-xs font-semibold tracking-[0.18em] text-gd-ice backdrop-blur-sm transition hover:border-gd-teal/50 hover:text-gd-teal"
           >
             {HERO.secondaryCta.label}
-          </a>
+          </Link>
         </motion.div>
 
         <motion.div
