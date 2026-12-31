@@ -43,6 +43,11 @@ export const TOURNAMENT = {
   recipientEmail: BRAND.email,
   formAction: `https://formsubmit.co/${BRAND.email}`,
   maxScreenshotBytes: 10 * 1024 * 1024,
+  minAge: 10,
+  maxAge: 80,
+  whatsappConfirmation: "You will receive confirmation on WhatsApp.",
+  whatsappPhoneHint:
+    "Enter the WhatsApp phone number used for confirmation.",
 } as const;
 
 export const HERO = {

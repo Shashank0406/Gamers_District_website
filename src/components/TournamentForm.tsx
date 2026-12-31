@@ -70,6 +70,11 @@ export default function TournamentForm() {
         aria-hidden="true"
       />
 
+      <p className="mb-6 text-sm leading-relaxed text-gd-muted">
+        {TOURNAMENT.whatsappConfirmation} Use each player&apos;s WhatsApp phone
+        number in the phone field.
+      </p>
+
       <label className="block text-xs tracking-[0.16em] text-gd-muted">
         TEAM NAME
         <input
@@ -90,7 +95,7 @@ export default function TournamentForm() {
               PLAYER {index + 1}
               {index === 0 ? " · CAPTAIN" : ""}
             </legend>
-            <div className="mt-3 grid gap-4 sm:grid-cols-3">
+            <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="block text-xs tracking-[0.14em] text-gd-muted">
                 NAME
                 <input
@@ -101,14 +106,53 @@ export default function TournamentForm() {
                 />
               </label>
               <label className="block text-xs tracking-[0.14em] text-gd-muted">
-                PHONE
+                AGE
+                <input
+                  required
+                  type="number"
+                  name={`player_${index + 1}_age`}
+                  min={TOURNAMENT.minAge}
+                  max={TOURNAMENT.maxAge}
+                  step={1}
+                  inputMode="numeric"
+                  className="gd-input mt-2"
+                  autoComplete="off"
+                />
+              </label>
+              <label className="block text-xs tracking-[0.14em] text-gd-muted">
+                OCCUPATION
+                <input
+                  required
+                  name={`player_${index + 1}_occupation`}
+                  className="gd-input mt-2"
+                  autoComplete={index === 0 ? "organization-title" : "off"}
+                />
+              </label>
+              <label className="block text-xs tracking-[0.14em] text-gd-muted">
+                GAME USER ID
+                <input
+                  required
+                  name={`player_${index + 1}_game_user_id`}
+                  className="gd-input mt-2"
+                  autoComplete="off"
+                />
+              </label>
+              <label className="block text-xs tracking-[0.14em] text-gd-muted">
+                WHATSAPP PHONE
                 <input
                   required
                   type="tel"
                   name={`player_${index + 1}_phone`}
                   className="gd-input mt-2"
                   autoComplete={index === 0 ? "tel" : "off"}
+                  aria-describedby={`player-${index + 1}-whatsapp-hint`}
                 />
+                <span
+                  id={`player-${index + 1}-whatsapp-hint`}
+                  className="mt-2 block text-[11px] normal-case tracking-normal text-gd-muted/80"
+                >
+                  {TOURNAMENT.whatsappPhoneHint}
+                </span>
               </label>
               <label className="block text-xs tracking-[0.14em] text-gd-muted">
                 EMAIL

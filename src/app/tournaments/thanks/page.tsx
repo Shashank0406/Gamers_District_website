@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { BRAND } from "@/lib/constants";
+import { BRAND, TOURNAMENT } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: `Registration sent | ${BRAND.name}`,
@@ -23,7 +23,8 @@ export default function TournamentThanksPage() {
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-gd-muted sm:text-base">
             We received your team details and payment screenshot. We will
-            confirm after checking the UPI payment. Questions go to{" "}
+            confirm after checking the UPI payment.{" "}
+            {TOURNAMENT.whatsappConfirmation} Questions go to{" "}
             <a
               href={`mailto:${BRAND.email}`}
               className="text-gd-teal transition hover:text-gd-ice"

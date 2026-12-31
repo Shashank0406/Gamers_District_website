@@ -27,7 +27,7 @@ export default function TournamentsPage() {
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-gd-muted sm:text-base">
               Register a {TOURNAMENT.teamSize}-player team, pay the entry fee by
               UPI, and upload the payment screenshot. Submissions go to{" "}
-              {BRAND.email}.
+              {BRAND.email}. {TOURNAMENT.whatsappConfirmation}
             </p>
           </div>
         </section>
@@ -68,6 +68,10 @@ export default function TournamentsPage() {
                 <li>Pay {TOURNAMENT.entryFee} by UPI before you submit.</li>
                 <li>Use the UPI ID and payee name below. Do not send cash.</li>
                 <li>Upload the payment screenshot with all 5 player details.</li>
+                <li>
+                  Use each player&apos;s WhatsApp phone number.{" "}
+                  {TOURNAMENT.whatsappConfirmation}
+                </li>
               </ol>
               <dl className="mt-6 space-y-4">
                 <div>
@@ -89,9 +93,13 @@ export default function TournamentsPage() {
             </div>
 
             <div>
-              <h2 className="mb-5 font-display text-2xl font-bold tracking-tight text-gd-ice">
+              <h2 className="mb-3 font-display text-2xl font-bold tracking-tight text-gd-ice">
                 TEAM REGISTRATION
               </h2>
+              <p className="mb-5 text-sm leading-relaxed text-gd-muted">
+                Enter name, age, occupation, Game user ID, WhatsApp phone, and
+                email for every player. {TOURNAMENT.whatsappConfirmation}
+              </p>
               <TournamentForm />
             </div>
           </div>
