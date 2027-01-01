@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { TOURNAMENT } from "@/lib/constants";
 
@@ -10,10 +10,119 @@ type ForminitResult = {
   error?: string;
 };
 
+type FieldIssue = {
+  id: string;
+  label: string;
+};
+
+const PLAYER_FIELDS = [
+  { key: "name", label: "name", name: (n: number) => `fi-text-player_${n}_name` },
+  { key: "age", label: "age", name: (n: number) => `fi-number-player_${n}_age` },
+  {
+    key: "occupation",
+    label: "occupation",
+    name: (n: number) => `fi-text-player_${n}_occupation`,
+  },
+  {
+    key: "game_user_id",
+    label: "Game user ID",
+    name: (n: number) => `fi-text-player_${n}_game_user_id`,
+  },
+  {
+    key: "phone",
+    label: "WhatsApp phone",
+    name: (n: number) => `fi-text-player_${n}_phone`,
+  },
+  {
+    key: "email",
+    label: "email",
+    name: (n: number) => `fi-email-player_${n}_email`,
+  },
+] as const;
+
+function inputByName(form: HTMLFormElement, name: string) {
+  return form.elements.namedItem(name) as HTMLInputElement | null;
+}
+
+function collectIssues(form: HTMLFormElement): FieldIssue[] {
+  const issues: FieldIssue[] = [];
+
+  const teamName = inputByName(form, "fi-text-team_name");
+  if (!teamName?.value.trim()) {
+    issues.push({ id: "fi-text-team_name", label: "Team name" });
+  }
+
+  for (let player = 1; player <= TOURNAMENT.teamSize; player += 1) {
+    for (const field of PLAYER_FIELDS) {
+      const name = field.name(player);
+      const input = inputByName(form, name);
+      const value = input?.value.trim() ?? "";
+      const label = `Player ${player} ${field.label}`;
+
+      if (!value) {
+        issues.push({ id: name, label });
+        continue;
+      }
+
+      if (field.key === "age") {
+        const age = Number(value);
+        if (
+          !Number.isInteger(age) ||
+          age < TOURNAMENT.minAge ||
+          age > TOURNAMENT.maxAge
+        ) {
+          issues.push({
+            id: name,
+            label: `${label} (enter an age from ${TOURNAMENT.minAge} to ${TOURNAMENT.maxAge})`,
+          });
+        }
+      }
+
+      if (field.key === "email" && input && !input.validity.valid) {
+        issues.push({ id: name, label: `${label} (enter a valid email)` });
+      }
+    }
+  }
+
+  const screenshot = inputByName(form, "fi-file-payment_screenshot");
+  const file = screenshot?.files?.[0];
+  if (!file) {
+    issues.push({
+      id: "fi-file-payment_screenshot",
+      label: "Payment screenshot",
+    });
+  } else if (file.size > TOURNAMENT.maxScreenshotBytes) {
+    issues.push({
+      id: "fi-file-payment_screenshot",
+      label: "Payment screenshot (must be 10 MB or smaller)",
+    });
+  }
+
+  return issues;
+}
+
 export default function TournamentForm() {
   const router = useRouter();
+  const errorRef = useRef<HTMLDivElement>(null);
+  const [issues, setIssues] = useState<FieldIssue[]>([]);
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  function markInvalid(form: HTMLFormElement, nextIssues: FieldIssue[]) {
+    const invalid = new Set(nextIssues.map((issue) => issue.id));
+    for (const element of Array.from(form.elements)) {
+      if (!(element instanceof HTMLInputElement) || !element.name) {
+        continue;
+      }
+      if (element.type === "hidden" || element.name === "_gotcha") {
+        continue;
+      }
+      element.setAttribute(
+        "aria-invalid",
+        invalid.has(element.name) ? "true" : "false",
+      );
+    }
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,25 +130,21 @@ export default function TournamentForm() {
       return;
     }
 
-    setMessage("");
     const form = event.currentTarget;
-    const fileInput = form.elements.namedItem(
-      "fi-file-payment_screenshot",
-    ) as HTMLInputElement | null;
-    const file = fileInput?.files?.[0];
+    const nextIssues = collectIssues(form);
+    setIssues(nextIssues);
+    markInvalid(form, nextIssues);
+    setMessage("");
 
-    if (!file) {
-      setMessage("Upload the UPI payment screenshot before submitting.");
+    if (nextIssues.length > 0) {
+      requestAnimationFrame(() => {
+        errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        errorRef.current?.focus();
+      });
       return;
     }
-    if (file.size > TOURNAMENT.maxScreenshotBytes) {
-      setMessage("Payment screenshot must be 10 MB or smaller.");
-      return;
-    }
 
-    const captainEmail = form.elements.namedItem(
-      "fi-email-player_1_email",
-    ) as HTMLInputElement | null;
+    const captainEmail = inputByName(form, "fi-email-player_1_email");
     const formData = new FormData(form);
     if (captainEmail?.value) {
       formData.set("fi-sender-email", captainEmail.value);
@@ -83,7 +188,17 @@ export default function TournamentForm() {
       action={TOURNAMENT.formAction}
       method="POST"
       encType="multipart/form-data"
+      noValidate
       onSubmit={onSubmit}
+      onChange={(event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLInputElement) || issues.length === 0) {
+          return;
+        }
+        const nextIssues = collectIssues(event.currentTarget);
+        setIssues(nextIssues);
+        markInvalid(event.currentTarget, nextIssues);
+      }}
       className="rounded-sm border border-[var(--gd-border)] bg-gd-surface p-5 sm:p-8"
     >
       <input
@@ -113,13 +228,14 @@ export default function TournamentForm() {
 
       <p className="mb-6 text-sm leading-relaxed text-gd-muted">
         {TOURNAMENT.whatsappConfirmation} Use each player&apos;s WhatsApp phone
-        number in the phone field.
+        number in the phone field. Every field below is required.
       </p>
 
       <label className="block text-xs tracking-[0.16em] text-gd-muted">
         TEAM NAME
         <input
           required
+          id="fi-text-team_name"
           name="fi-text-team_name"
           className="gd-input mt-2"
           autoComplete="organization"
@@ -141,6 +257,7 @@ export default function TournamentForm() {
                 NAME
                 <input
                   required
+                  id={`fi-text-player_${index + 1}_name`}
                   name={`fi-text-player_${index + 1}_name`}
                   className="gd-input mt-2"
                   autoComplete={index === 0 ? "name" : "off"}
@@ -150,6 +267,7 @@ export default function TournamentForm() {
                 AGE
                 <input
                   required
+                  id={`fi-number-player_${index + 1}_age`}
                   type="number"
                   name={`fi-number-player_${index + 1}_age`}
                   min={TOURNAMENT.minAge}
@@ -164,6 +282,7 @@ export default function TournamentForm() {
                 OCCUPATION
                 <input
                   required
+                  id={`fi-text-player_${index + 1}_occupation`}
                   name={`fi-text-player_${index + 1}_occupation`}
                   className="gd-input mt-2"
                   autoComplete={index === 0 ? "organization-title" : "off"}
@@ -173,6 +292,7 @@ export default function TournamentForm() {
                 GAME USER ID
                 <input
                   required
+                  id={`fi-text-player_${index + 1}_game_user_id`}
                   name={`fi-text-player_${index + 1}_game_user_id`}
                   className="gd-input mt-2"
                   autoComplete="off"
@@ -182,6 +302,7 @@ export default function TournamentForm() {
                 WHATSAPP PHONE
                 <input
                   required
+                  id={`fi-text-player_${index + 1}_phone`}
                   type="tel"
                   name={`fi-text-player_${index + 1}_phone`}
                   className="gd-input mt-2"
@@ -199,6 +320,7 @@ export default function TournamentForm() {
                 EMAIL
                 <input
                   required
+                  id={`fi-email-player_${index + 1}_email`}
                   type="email"
                   name={`fi-email-player_${index + 1}_email`}
                   className="gd-input mt-2"
@@ -214,6 +336,7 @@ export default function TournamentForm() {
         PAYMENT SCREENSHOT
         <input
           required
+          id="fi-file-payment_screenshot"
           type="file"
           name="fi-file-payment_screenshot"
           accept="image/png,image/jpeg,image/webp,image/heic"
@@ -223,6 +346,28 @@ export default function TournamentForm() {
           Upload the UPI payment proof. Max 10 MB.
         </span>
       </label>
+
+      {issues.length > 0 ? (
+        <div
+          ref={errorRef}
+          tabIndex={-1}
+          role="alert"
+          className="mt-6 rounded-sm border border-red-300/50 bg-red-500/10 p-4"
+        >
+          <p className="text-sm text-red-200">
+            Fill these fields before submitting:
+          </p>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-red-100">
+            {issues.map((issue) => (
+              <li key={issue.id}>
+                <a href={`#${issue.id}`} className="underline-offset-2 hover:underline">
+                  {issue.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <button
         type="submit"

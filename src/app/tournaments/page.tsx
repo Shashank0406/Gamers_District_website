@@ -98,7 +98,9 @@ export default function TournamentsPage() {
               </h2>
               <p className="mb-5 text-sm leading-relaxed text-gd-muted">
                 Enter name, age, occupation, Game user ID, WhatsApp phone, and
-                email for every player. {TOURNAMENT.whatsappConfirmation}
+                email for every player. Every field is required. If you submit
+                with anything missing, the form lists the fields to fill.{" "}
+                {TOURNAMENT.whatsappConfirmation}
               </p>
               <TournamentForm />
             </div>
