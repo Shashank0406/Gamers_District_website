@@ -113,7 +113,7 @@ When the timer reaches zero, the UI shows an opening announcement instead of the
 
 `/tournaments/` lists the 9 January 2027 event and a 5-player registration form.
 
-Form submissions (all player fields + payment screenshot) post to Forminit form `lwg5quo44n8` (`https://forminit.com/f/lwg5quo44n8`). Forminit emails the Forminit account address, which must be `BRAND.email` (`gamersdistrict27@gmail.com`). GitHub Pages cannot run a custom mail server.
+Form submissions (selected game, all player fields, and payment screenshot) post to Forminit form `lwg5quo44n8` (`https://forminit.com/f/lwg5quo44n8`). Forminit emails the Forminit account address, which must be `BRAND.email` (`gamersdistrict27@gmail.com`). GitHub Pages cannot run a custom mail server.
 
 **One-time owner checks** in the Forminit dashboard:
 

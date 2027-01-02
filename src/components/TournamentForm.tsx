@@ -15,6 +15,8 @@ type FieldIssue = {
   label: string;
 };
 
+const GAME_OPTIONS = ["CS2", "Valorant"] as const;
+
 const PLAYER_FIELDS = [
   { key: "name", label: "name", name: (n: number) => `fi-text-player_${n}_name` },
   { key: "age", label: "age", name: (n: number) => `fi-number-player_${n}_age` },
@@ -44,8 +46,17 @@ function inputByName(form: HTMLFormElement, name: string) {
   return form.elements.namedItem(name) as HTMLInputElement | null;
 }
 
+function selectByName(form: HTMLFormElement, name: string) {
+  return form.elements.namedItem(name) as HTMLSelectElement | null;
+}
+
 function collectIssues(form: HTMLFormElement): FieldIssue[] {
   const issues: FieldIssue[] = [];
+
+  const game = selectByName(form, "fi-select-game");
+  if (!game || !GAME_OPTIONS.some((option) => option === game.value)) {
+    issues.push({ id: "fi-select-game", label: "Game" });
+  }
 
   const teamName = inputByName(form, "fi-text-team_name");
   if (!teamName?.value.trim()) {
@@ -111,7 +122,11 @@ export default function TournamentForm() {
   function markInvalid(form: HTMLFormElement, nextIssues: FieldIssue[]) {
     const invalid = new Set(nextIssues.map((issue) => issue.id));
     for (const element of Array.from(form.elements)) {
-      if (!(element instanceof HTMLInputElement) || !element.name) {
+      if (
+        (!(element instanceof HTMLInputElement) &&
+          !(element instanceof HTMLSelectElement)) ||
+        !element.name
+      ) {
         continue;
       }
       if (element.type === "hidden" || element.name === "_gotcha") {
@@ -192,7 +207,11 @@ export default function TournamentForm() {
       onSubmit={onSubmit}
       onChange={(event) => {
         const target = event.target;
-        if (!(target instanceof HTMLInputElement) || issues.length === 0) {
+        if (
+          (!(target instanceof HTMLInputElement) &&
+            !(target instanceof HTMLSelectElement)) ||
+          issues.length === 0
+        ) {
           return;
         }
         const nextIssues = collectIssues(event.currentTarget);
@@ -230,6 +249,23 @@ export default function TournamentForm() {
         {TOURNAMENT.whatsappConfirmation} Use each player&apos;s WhatsApp phone
         number in the phone field. Every field below is required.
       </p>
+
+      <label className="block text-xs tracking-[0.16em] text-gd-muted">
+        GAME
+        <select
+          required
+          id="fi-select-game"
+          name="fi-select-game"
+          className="gd-input mt-2"
+        >
+          <option value="">SELECT A GAME</option>
+          {GAME_OPTIONS.map((gameOption) => (
+            <option key={gameOption} value={gameOption}>
+              {gameOption}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <label className="block text-xs tracking-[0.16em] text-gd-muted">
         TEAM NAME
