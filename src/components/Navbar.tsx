@@ -56,12 +56,6 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <Link
-            href="/#opening"
-            className="hidden rounded-sm border border-gd-teal/50 bg-gd-teal/10 px-4 py-2 font-display text-[11px] font-semibold tracking-[0.18em] text-gd-teal transition hover:border-gd-teal hover:bg-gd-teal/20 sm:inline-block"
-          >
-            COMING SOON
-          </Link>
           <button
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[var(--gd-border)] text-gd-ice xl:hidden"
@@ -97,15 +91,6 @@ export default function Navbar() {
                   </Link>
                 </li>
               ))}
-              <li className="mt-3 px-3">
-                <Link
-                  href="/#opening"
-                  className="inline-flex w-full items-center justify-center rounded-sm border border-gd-teal/50 bg-gd-teal/10 px-4 py-3 font-display text-xs font-semibold tracking-[0.18em] text-gd-teal"
-                  onClick={() => setOpen(false)}
-                >
-                  COMING SOON
-                </Link>
-              </li>
             </ul>
           </motion.div>
         )}
